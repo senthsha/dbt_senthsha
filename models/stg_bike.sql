@@ -1,32 +1,28 @@
-{{
-  config(
-    materialized='table',
-    transient=false
-  )
-}}
+{{ config(materialized="table", transient=false) }}
 
-WITH BIKE AS (
+with
+    bike as (
 
-select
-RIDE_ID,
-REPLACE(STARTED_AT,'"','') AS STARTED_AT,
-REPLACE(ENDED_AT,'"','') AS ENDED_AT,
-START_STATION_NAME,
-START_STATION_ID,
-END_STATION_NAME,
-END_STATION_ID,
-START_LAT,
-START_LNG,
-END_LAT,
-END_LNG,
-MEMBER_CASUAL
+        select
+            ride_id,
+            replace(started_at, '"', '') as started_at,
+            replace(ended_at, '"', '') as ended_at,
+            start_station_name,
+            start_station_id,
+            end_station_name,
+            end_station_id,
+            start_lat,
+            start_lng,
+            end_lat,
+            end_lng,
+            member_casual
 
-from {{ source('DEMO_DB', 'BIKE') }}
+        from {{ source("DEMO_DB.PUBLIC", "BIKE") }}
 
-where RIDE_ID not in ('"bikeid"', '""bikeid""') 
-  and STARTED_AT not in ('"starttime"', 'starttime', '""starttime""')
-)
+        where
+            ride_id not in ('"bikeid"', '""bikeid""')
+            and started_at not in ('"starttime"', 'starttime', '""starttime""')
+    )
 
-select
-*
-from BIKE
+select *
+from bike
