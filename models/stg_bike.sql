@@ -17,7 +17,7 @@ with
             end_lng,
             member_casual
 
-        from {{ source('demo_db.public', 'bike') }}
+        from {{ source("demo_db.public", "bike") }}
 
         where
             ride_id not in ('"bikeid"', '""bikeid""')
