@@ -1,0 +1,7 @@
+sources:
+  - name: DEMO_DB
+    database: DEMO_DB  
+    schema: PUBLIC 
+    tables:
+      - name: BIKE
+      - name: weather
