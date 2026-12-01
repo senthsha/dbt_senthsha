@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: demo_db
+    database: demo_db
+    schema: public
+    tables:
+      - name: bike
+      - name: weather
