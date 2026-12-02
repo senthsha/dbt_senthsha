@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: demo_db
+  - name: demo_db.public
     database: demo_db
     schema: public
     tables:
